@@ -31,7 +31,7 @@ A [Foxglove](https://foxglove.dev/) panel extension for teleoperating robots. It
 
 ### Keyboard
 
-- WASD or arrow-key layouts.
+- ASLZ Control supports custom key mappings for Joy axes and buttons. ASLZ Control Lite offers WASD and arrow-key display layouts.
 - Live key-press visualisation.
 - Outputs non-zero Joy values while keys are held and resets on release.
 
@@ -115,6 +115,26 @@ pnpm run dev       # starts Vite at http://localhost:5173
 The harness renders both panel variants with a mocked Foxglove context, allowing you to test UI changes and settings in real-time. Switch between full and lite panels, adjust initial state, and toggle themes—all without Foxglove.
 
 **[→ Full Dev Harness Documentation](docs/DEV_HARNESS.md)**
+
+## Live Keyboard Mapping
+
+In **ASLZ Control**, open **Input → Keyboard → Keyboard Mapping JSON** in the Foxglove panel settings. The editor shows the full default mapping on a new layout. Select **Keyboard** as the input and enable **Publish Joy** to publish the key presses.
+
+For example, this mapping assigns `u` to `buttons[10]`. To keep your other bindings, add the `"u"` entry to the existing object.
+
+```json
+{
+  "u": { "axis": -1, "button": 10, "direction": null }
+}
+```
+
+Use an index from 0 to 255 and set the unused axis or button field to `-1`.
+For an axis, use `"+"` or `"-"` for the direction. Use a single space as the
+JSON key for the space bar.
+
+Valid edits apply immediately and are saved with the panel in the current layout. The settings editor shows validation errors and the panel continues using the last valid mapping. Save and export the layout from its Foxglove layout menu to move the mapping to another installation of the extension.
+
+Clear **Keyboard Mapping JSON** to restore the built-in mapping.
 
 ## Controller Mappings
 

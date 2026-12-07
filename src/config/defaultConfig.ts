@@ -64,6 +64,10 @@ export const createDefaultConfig = (saved?: Partial<PanelConfig>): PanelConfig =
     showJoystickRightSide: partialConfig.showJoystickRightSide ?? true,
     showControlButtons: partialConfig.showControlButtons ?? true,
     keyboardLayout: partialConfig.keyboardLayout ?? "wasd",
+    keyboardMappingJson:
+      typeof partialConfig.keyboardMappingJson === "string"
+        ? partialConfig.keyboardMappingJson
+        : undefined,
     joystickAxisLeft: partialConfig.joystickAxisLeft ?? "both",
     joystickAxisRight: partialConfig.joystickAxisRight ?? "both",
     joystickSize: partialConfig.joystickSize ?? "md",
