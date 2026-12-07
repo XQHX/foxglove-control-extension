@@ -44,6 +44,7 @@ export type PanelConfig = {
   gamepadDeadzoneEnabled: boolean;
   gamepadDeadzone: number;
   keyboardLayout: "wasd" | "arrows";
+  keyboardMappingJson?: string;
   joystickAxisLeft: JoystickAxisMode;
   joystickAxisRight: JoystickAxisMode;
   joystickSize: JoystickSize;

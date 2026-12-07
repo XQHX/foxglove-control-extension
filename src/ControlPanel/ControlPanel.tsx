@@ -48,7 +48,14 @@ export function ControlPanel({
     didUpdate: handleGamepadUpdate,
   });
 
-  useControlPanelEffects({ context, config, setConfig, joy, setJoy, availableControllers });
+  const keyboard = useControlPanelEffects({
+    context,
+    config,
+    setConfig,
+    joy,
+    setJoy,
+    availableControllers,
+  });
 
   useEffect(() => {
     renderDone?.();
@@ -57,6 +64,7 @@ export function ControlPanel({
   return (
     <ControlPanelView
       config={config}
+      keyboard={keyboard}
       onConfigChange={patchConfig}
       onInteractiveJoy={interactiveCb}
     />

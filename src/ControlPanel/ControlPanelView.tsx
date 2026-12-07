@@ -2,7 +2,7 @@ import * as React from "react";
 
 import GamepadControl from "@/components/Gamepad/GamepadControl";
 import JoystickControl from "@/components/Joystick/JoystickControl";
-import KeyboardControl from "@/components/Keyboard";
+import KeyboardControl, { type KeyboardMappingView } from "@/components/Keyboard/KeyboardControl";
 import { PanelConfig } from "@/config";
 import { Joy } from "@/types";
 
@@ -10,6 +10,7 @@ type PanelKey = "gamepad" | "joystick" | "keyboard";
 
 export type ControlPanelViewProps = {
   readonly config: PanelConfig;
+  readonly keyboard: KeyboardMappingView;
   /** Partial config patch — only changes the supplied keys. */
   readonly onConfigChange: (patch: Partial<PanelConfig>) => void;
   /** Interactive/joystick Joy updates (not a config change). */
@@ -18,6 +19,7 @@ export type ControlPanelViewProps = {
 
 export function ControlPanelView({
   config,
+  keyboard,
   onConfigChange,
   onInteractiveJoy,
 }: ControlPanelViewProps): React.ReactElement {
@@ -224,7 +226,7 @@ export function ControlPanelView({
           {config.showKeyboard && (
             <div ref={setPanelRef("keyboard")}>
               <KeyboardControl
-                layout={config.keyboardLayout}
+                keyboard={keyboard}
                 compact={collapseInactiveCards && !isKeyboardEnabled}
                 showControlButtons={config.showControlButtons}
                 showRightSide={config.showKeyboardRightSide}
@@ -236,9 +238,6 @@ export function ControlPanelView({
                   if (enabled) {
                     onConfigChange({ dataSource: "keyboard" });
                   }
-                }}
-                onLayoutChange={(keyboardLayout) => {
-                  onConfigChange({ keyboardLayout });
                 }}
               />
             </div>

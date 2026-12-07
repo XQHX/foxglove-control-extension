@@ -4,7 +4,15 @@ import { createDefaultConfig } from "./defaultConfig";
 import { PanelConfig, TwistMapping } from "./types";
 
 import { collectNodeKeys, makeSettingsReducer } from "@/lib/makeSettingsReducer";
+import { kbmapping1 } from "@/mappings";
 import { getGamepadJoyTransformOptions } from "@/mappings/gamepadJoyTransforms";
+
+export type KeyboardMappingDraft = {
+  value: string;
+  error: string;
+};
+
+const DEFAULT_KEYBOARD_MAPPING_JSON = JSON.stringify(kbmapping1, undefined, 2);
 
 const sourceTypeOptions = [
   { label: "None", value: "none" },
@@ -123,6 +131,7 @@ function buildTwistAxisChildren(
 export function buildSettingsTree(
   config: PanelConfig,
   availableControllers: Gamepad[] = [],
+  keyboardMappingDraft?: KeyboardMappingDraft,
 ): SettingsTreeNodes {
   const dataSourceFields: SettingsTreeFields = {
     dataSource: {
@@ -209,15 +218,13 @@ export function buildSettingsTree(
   };
 
   const keyboardFields: SettingsTreeFields = {
-    keyboardLayout: {
-      label: "Keyboard Layout",
-      input: "select",
-      value: config.keyboardLayout,
-      help: "Choose which keyboard key layout is used for keyboard control.",
-      options: [
-        { label: "WASD", value: "wasd" },
-        { label: "Arrow Keys", value: "arrows" },
-      ],
+    keyboardMappingJson: {
+      label: "Keyboard Mapping JSON",
+      input: "multiline-string",
+      value:
+        keyboardMappingDraft?.value ?? config.keyboardMappingJson ?? DEFAULT_KEYBOARD_MAPPING_JSON,
+      error: keyboardMappingDraft?.error,
+      help: "Edit the full mapping. Valid JSON is applied immediately and saved with the layout. Clear it to use the built-in mapping.",
     },
   };
 

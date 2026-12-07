@@ -13,20 +13,20 @@ The Control Panel presents all available input controls in a **stacked card layo
 The panel displays up to three collapsible/expandable cards:
 
 - **Gamepad Card**: Connected USB/Bluetooth gamepad with real-time button/axis visualization
-- **Keyboard Card**: WASD or arrow-key keyboard input with live key-press indicators
+- **Keyboard Card** displays the active keyboard mapping and highlights pressed keys
 - **Joystick Card**: On-screen draggable virtual joystick with dual-stick support
 
 ### Controls
 
-Each card has:
+The cards provide the following controls:
 
 - **Power Button** (top-left): Toggles this card as the active input source
-- **Settings Button** (top-right): Slides out a per-card settings panel
+- **Settings Button** on the gamepad and joystick cards opens the card settings.
 - **Close Button** (top-right): Hides the card from the main panel view
 
 ### Settings Panel
 
-Accessed via the gear icon on each card, the settings panel slides in from the right side and contains card-specific configuration options (axis mappings, visualization modes, etc.).
+The gear icon on the gamepad and joystick cards opens their settings. To edit keyboard bindings, open **Input → Keyboard → Keyboard Mapping JSON** in the Foxglove settings sidebar.
 
 ## Features
 
@@ -46,7 +46,7 @@ Accessed via the gear icon on each card, the settings panel slides in from the r
 
 ### Keyboard Controls
 
-- **Layout Selection**: Choose between WASD or arrow-key layouts
+- **Keyboard Mapping JSON** defines the keys, axes, and buttons
 - **Live Visualization**: Real-time highlighting of currently pressed keys
 - **Automatic Reset**: Outputs return to zero when keys are released
 
@@ -91,7 +91,7 @@ Access all panel settings from the Foxglove settings sidebar under **ASLZ Contro
 
 ### Keyboard Settings
 
-- **Key Layout**: WASD or arrows
+- **Keyboard Mapping JSON** maps each key to a Joy axis or button. Clear the field to restore the built-in mapping.
 - **Twist Mapping**: Full axis-to-field configuration
 
 ### Joystick Settings
@@ -121,7 +121,7 @@ Per field, you can set:
 1. **Launch** the ASLZ Control panel in Foxglove Studio
 2. **Connect** a gamepad, or use keyboard/on-screen joystick
 3. **Select Active Source** by pressing the power button on your preferred card
-4. **Adjust Settings** via the gear icon on each card or the main settings sidebar
+4. **Adjust Settings** in the main settings sidebar, or use the gear icon on the gamepad and joystick cards.
 5. **Publish**: The active source continuously publishes to your configured topics
 
 ## Development
